@@ -1,0 +1,127 @@
+{
+  "destinations": [
+    {
+      "name": "Kyoto",
+      "country": "Japan",
+      "coordinates": "35.0116° N · 135.7681° E",
+      "note": "Temple mornings & slow lanes",
+      "image": "assets/images/kyoto.webp",
+      "packageId": "kyoto"
+    },
+    {
+      "name": "Dolomites",
+      "country": "Italy",
+      "coordinates": "46.4102° N · 11.8440° E",
+      "note": "High paths & quiet rifugi",
+      "image": "assets/images/dolomites.webp",
+      "packageId": "dolomites"
+    },
+    {
+      "name": "Marrakech",
+      "country": "Morocco",
+      "coordinates": "31.6295° N · 7.9811° W",
+      "note": "Courtyards & desert light",
+      "image": "assets/images/marrakech.webp",
+      "packageId": "marrakech"
+    },
+    {
+      "name": "Palawan",
+      "country": "Philippines",
+      "coordinates": "9.8349° N · 118.7384° E",
+      "note": "Island crossings & blue water",
+      "image": "assets/images/palawan.webp",
+      "packageId": "palawan"
+    }
+  ],
+  "countries": [
+    {
+      "name": "Japan",
+      "code": "JP / EAST ASIA",
+      "note": "Craft, calm & seasonality",
+      "image": "assets/images/kyoto.webp",
+      "packageId": "kyoto"
+    },
+    {
+      "name": "Italy",
+      "code": "IT / SOUTHERN EUROPE",
+      "note": "Long tables & mountain air",
+      "image": "assets/images/dolomites.webp",
+      "packageId": "dolomites"
+    },
+    {
+      "name": "Morocco",
+      "code": "MA / NORTH AFRICA",
+      "note": "Color, craft & desert light",
+      "image": "assets/images/marrakech.webp",
+      "packageId": "marrakech"
+    },
+    {
+      "name": "Philippines",
+      "code": "PH / SOUTHEAST ASIA",
+      "note": "Island time & clear water",
+      "image": "assets/images/palawan.webp",
+      "packageId": "palawan"
+    },
+    {
+      "name": "Greece",
+      "code": "GR / MEDITERRANEAN",
+      "note": "White villages & sea days",
+      "image": "assets/images/greece.webp",
+      "packageId": null
+    }
+  ],
+  "packages": [
+    {
+      "id": "kyoto",
+      "destination": "Kyoto",
+      "country": "Japan",
+      "duration": 6,
+      "nights": 5,
+      "price": 1890,
+      "theme": "Cultural immersion",
+      "description": "Private machiya stay, market tastings, and a carefully paced route through the old capital.",
+      "tag": "Best for first visits",
+      "annotation": "Old capital / market mornings / open afternoon",
+      "image": "assets/images/kyoto.webp"
+    },
+    {
+      "id": "dolomites",
+      "destination": "Dolomites",
+      "country": "Italy",
+      "duration": 7,
+      "nights": 6,
+      "price": 2240,
+      "theme": "Alpine escape",
+      "description": "A ridge-to-rifugio route with local guides, mountain meals, and long open-view afternoons.",
+      "tag": "Limited summer dates",
+      "annotation": "Ridge path / rifugio tables / unhurried views",
+      "image": "assets/images/dolomites.webp"
+    },
+    {
+      "id": "marrakech",
+      "destination": "Marrakech",
+      "country": "Morocco",
+      "duration": 5,
+      "nights": 4,
+      "price": 1560,
+      "theme": "Design & flavour",
+      "description": "A riad-based escape with atelier visits, food-led walks, and a desert evening beyond the city.",
+      "tag": "Small group favourite",
+      "annotation": "Riad key / studio calls / one desert evening",
+      "image": "assets/images/marrakech.webp"
+    },
+    {
+      "id": "palawan",
+      "destination": "Palawan",
+      "country": "Philippines",
+      "duration": 8,
+      "nights": 7,
+      "price": 2680,
+      "theme": "Island passage",
+      "description": "A thoughtfully timed island-hopping route with reef mornings, beach camps, and downtime built in.",
+      "tag": "For water lovers",
+      "annotation": "Reef hour / boat deck / barefoot campfire",
+      "image": "assets/images/palawan.webp"
+    }
+  ]
+}

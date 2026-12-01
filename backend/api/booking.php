@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../config.php';
+roamly_handle_options();
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') roamly_json_response(['success' => false, 'message' => 'Method not allowed'], 405);
+$payload = json_decode((string)file_get_contents('php://input'), true);
+if (!is_array($payload)) roamly_json_response(['success' => false, 'message' => 'Request body must be valid JSON'], 400);
+$traveler = $payload['traveler'] ?? [];
+$packageId = (string)($payload['packageId'] ?? '');
+$date = (string)($payload['departureDate'] ?? '');
+$travelers = (int)($payload['travelers'] ?? 0);
+if (!is_array($traveler) || trim((string)($traveler['name'] ?? '')) === '') roamly_json_response(['success' => false, 'message' => 'Traveler name is required'], 422);
+if (!filter_var((string)($traveler['email'] ?? ''), FILTER_VALIDATE_EMAIL)) roamly_json_response(['success' => false, 'message' => 'A valid email is required'], 422);
+if (strlen(preg_replace('/\D+/', '', (string)($traveler['phone'] ?? ''))) < 8) roamly_json_response(['success' => false, 'message' => 'A valid phone number is required'], 422);
+if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || $date < date('Y-m-d')) roamly_json_response(['success' => false, 'message' => 'Choose a future departure date'], 422);
+if ($travelers < 1 || $travelers > 10) roamly_json_response(['success' => false, 'message' => 'Travelers must be between 1 and 10'], 422);
+$data = json_decode((string)file_get_contents(ROAMLY_DATA_FILE), true);
+$package = null;
+foreach (($data['packages'] ?? []) as $candidate) if ($candidate['id'] === $packageId) $package = $candidate;
+if ($package === null) roamly_json_response(['success' => false, 'message' => 'Unknown travel package'], 422);
+$booking = ['id' => 'RO-' . date('YmdHis') . '-' . bin2hex(random_bytes(3)), 'createdAt' => date(DATE_ATOM), 'traveler' => ['name' => trim((string)$traveler['name']), 'email' => trim((string)$traveler['email']), 'phone' => trim((string)$traveler['phone'])], 'package' => ['id' => $package['id'], 'destination' => $package['destination'], 'country' => $package['country'], 'pricePerTraveler' => (int)$package['price']], 'departureDate' => $date, 'travelers' => $travelers, 'estimatedTotal' => (int)$package['price'] * $travelers];
+if (!is_dir(ROAMLY_BOOKINGS_DIR)) mkdir(ROAMLY_BOOKINGS_DIR, 0775, true);
+$file = ROAMLY_BOOKINGS_DIR . '/' . $booking['id'] . '.json';
+if (file_put_contents($file, json_encode($booking, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX) === false) roamly_json_response(['success' => false, 'message' => 'Could not save booking request'], 500);
+roamly_json_response(['success' => true, 'message' => 'Booking request received', 'bookingId' => $booking['id'], 'estimatedTotal' => $booking['estimatedTotal']]);
